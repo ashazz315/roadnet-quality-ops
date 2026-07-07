@@ -1,0 +1,78 @@
+project:
+  name: RoadNet Quality Ops
+  version: 0.1.0
+  description: Road network data quality operations portfolio project.
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  reports: reports
+  figures: reports/figures
+
+data_schema:
+  road_segment_id: segment_id
+  start_node_id: start_node
+  end_node_id: end_node
+  road_name: road_name
+  road_class: road_class
+  direction: direction
+  speed_limit: speed_limit
+  geometry: geometry
+
+quality_dimensions:
+  completeness:
+    description: Required road segment fields should not be empty.
+    required_fields:
+      - segment_id
+      - start_node
+      - end_node
+      - road_class
+      - direction
+      - geometry
+  consistency:
+    description: Road attributes should be internally consistent.
+    checks:
+      - direction_value_in_allowed_set
+      - speed_limit_matches_road_class_range
+      - start_node_and_end_node_not_equal
+  connectivity:
+    description: Road segments should form a usable network.
+    checks:
+      - dangling_node_detection
+      - isolated_segment_detection
+  timeliness:
+    description: Data update time should meet operation requirements.
+    max_data_age_days: 30
+
+rule_thresholds:
+  missing_required_field_rate_warn: 0.01
+  missing_required_field_rate_fail: 0.03
+  dangling_node_rate_warn: 0.02
+  dangling_node_rate_fail: 0.05
+  invalid_speed_limit_rate_warn: 0.01
+  invalid_speed_limit_rate_fail: 0.03
+
+severity:
+  high:
+    description: Issues that may affect routing, navigation, or user safety.
+    examples:
+      - broken_connectivity
+      - wrong_direction
+      - invalid_speed_limit_on_major_road
+  medium:
+    description: Issues that affect map quality but have limited routing impact.
+    examples:
+      - missing_road_name
+      - suspicious_road_class
+  low:
+    description: Issues suitable for batch cleanup or later review.
+    examples:
+      - minor_attribute_format_issue
+      - duplicate_alias_name
+
+reporting:
+  default_region: sample_city
+  output_language: zh-CN
+  include_charts: true
+  include_issue_samples: true
