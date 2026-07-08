@@ -14,7 +14,17 @@
 4. 生成可分派、可核验、可复盘的异常工单。
 5. 用 SQL 统计指标，用 Folium 做空间核验，用 Streamlit 做面试展示看板。
 
-## 快速运行
+## 在线访问
+
+公网看板地址：
+
+```text
+https://roadnet-quality-ops.streamlit.app/
+```
+
+该地址用于简历、作品集和面试展示。部署到 Streamlit Community Cloud 后，任何人都可以用电脑、平板或手机浏览器直接打开，无需安装 Python 或运行本地服务。
+
+## 本地运行
 
 ```bash
 pip install -r requirements.txt
@@ -30,7 +40,7 @@ python scripts/07_export_report_tables.py
 streamlit run app/streamlit_app.py --server.port 8502
 ```
 
-打开看板：
+本地备用地址：
 
 ```text
 http://127.0.0.1:8502/
@@ -124,9 +134,11 @@ reports/figures/issue_orders_table.png
 │   ├── 01_create_tables.sql
 │   ├── 02_quality_metrics.sql
 │   └── 03_issue_analysis.sql
+├── .streamlit/config.toml
 ├── docs/
 │   ├── workflow.md
 │   ├── project_report.md
+│   ├── deployment.md
 │   └── interview_script.md
 ├── data/
 │   ├── raw/
