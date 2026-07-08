@@ -24,6 +24,18 @@ https://roadnet-quality-ops.streamlit.app/
 
 该地址用于简历、作品集和面试展示。部署到 Streamlit Community Cloud 后，任何人都可以用电脑、平板或手机浏览器直接打开，无需安装 Python 或运行本地服务。
 
+## 本次能力范围
+
+项目已升级为可运行的数据质量运营工作台，覆盖：
+
+- Streamlit 数据上传入口：支持 CSV / JSON / GeoJSON / GeoPackage。
+- FastAPI 数据接入端口：`POST /ingest`、`GET /schemas`、`GET /health`。
+- Schema 校验、字段映射、错误提示和上传记录。
+- CRS 校验与统一转换，地图展示统一使用 `EPSG:4326`。
+- 缺路、道路偏移、断头路、重复路段、方向异常、限速异常、道路等级异常、名称缺失、多源冲突、反馈聚集、疑似废弃道路等问题分类。
+- 修正前/修正后对比：保留原始路网，新增 `correction_tasks` 和 `corrected_roads`。
+- Folium 分层地图：基础路网、GPS 热力、用户反馈、异常工单、多源问题、高频区域、修正建议道路。
+
 ## 本地运行
 
 ```bash
@@ -50,6 +62,12 @@ http://127.0.0.1:8502/
 
 ```text
 data/output/road_quality_map.html
+```
+
+API 本地启动：
+
+```bash
+uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
 ## 看板页面说明
@@ -122,6 +140,7 @@ reports/figures/issue_orders_table.png
 ```text
 .
 ├── app/streamlit_app.py
+├── api/main.py
 ├── scripts/
 │   ├── 01_fetch_osm_roads.py
 │   ├── 02_generate_mock_data.py
@@ -129,7 +148,8 @@ reports/figures/issue_orders_table.png
 │   ├── 04_detect_issues.py
 │   ├── 05_build_database.py
 │   ├── 06_generate_map.py
-│   └── 07_export_report_tables.py
+│   ├── 07_export_report_tables.py
+│   └── 08_ingest_data.py
 ├── sql/
 │   ├── 01_create_tables.sql
 │   ├── 02_quality_metrics.sql
@@ -138,6 +158,7 @@ reports/figures/issue_orders_table.png
 ├── docs/
 │   ├── workflow.md
 │   ├── project_report.md
+│   ├── data_contract.md
 │   ├── deployment.md
 │   └── interview_script.md
 ├── data/
